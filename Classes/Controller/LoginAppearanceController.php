@@ -259,11 +259,8 @@ final readonly class LoginAppearanceController
         if ($value === '') {
             return '';
         }
-        if (strlen($value) > 2048) {
-            return substr($value, 0, 2048);
-        }
 
-        return $value;
+        return mb_substr($value, 0, 2048);
     }
 
     /**
@@ -275,12 +272,8 @@ final readonly class LoginAppearanceController
         if ($value === '') {
             return '';
         }
-        $value = strip_tags($value);
-        if (strlen($value) > 2000) {
-            $value = substr($value, 0, 2000);
-        }
 
-        return trim($value);
+        return trim(mb_substr(strip_tags($value), 0, self::LOGIN_FOOTNOTE_MAX_LENGTH));
     }
 
     /**
