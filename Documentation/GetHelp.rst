@@ -15,4 +15,4 @@ or contact the extension author.
 Report Issues
 =============
 
-You can report issues at `https://github.com/ideative/t3-be-login/issues <https://github.com/ideative/t3-be-login/issues>`_.
+You can report issues at `https://github.com/IdeativeTools/backend-login-tweak/issues <https://github.com/IdeativeTools/backend-login-tweak/issues>`_.

@@ -34,7 +34,7 @@ Requirements: TYPO3 14.3 LTS and PHP 8.2 to 8.5.
 Install T3 backend login tweaks in Classic Mode
 ===============================================
 
-Or download the extension from `https://extensions.typo3.org/package/id_be_login <https://extensions.typo3.org/package/id_be_login>`_ and install it in
+Or download the extension from `https://extensions.typo3.org/extension/id_be_login <https://extensions.typo3.org/extension/id_be_login>`_ and install it in
 the Extension Manager, then activate it there.
 
 ..  _installation-update:

@@ -12,12 +12,12 @@
     />
     <extension
         class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
-        edit-on-github="ideative/t3-be-login"
+        edit-on-github="IdeativeTools/backend-login-tweak"
         edit-on-github-branch="main"
         interlink-shortcode="ideative/t3-be-login"
-        project-home="https://extensions.typo3.org/package/id_be_login"
-        project-issues="https://github.com/ideative/t3-be-login/issues"
-        project-repository="https://github.com/ideative/t3-be-login"
+        project-home="https://extensions.typo3.org/extension/id_be_login"
+        project-issues="https://github.com/IdeativeTools/backend-login-tweak/issues"
+        project-repository="https://github.com/IdeativeTools/backend-login-tweak"
         typo3-core-preferred="stable"
     />
 </guides>
