@@ -13,15 +13,15 @@ namespace Ideative\T3BeLogin;
  */
 final class LoginBackgroundSource
 {
-    public const string LOCAL = 'local';
+    public const LOCAL = 'local';
 
     /** Random raster image from a FAL folder (direct children only; JPG, JPEG, PNG, WebP). */
-    public const string FAL_FOLDER = 'fal_folder';
+    public const FAL_FOLDER = 'fal_folder';
 
-    public const string REMOTE = 'remote';
+    public const REMOTE = 'remote';
 
     /** @var array<string, string> */
-    private const array VALUE_TO_LABEL_SUFFIX = [
+    private const VALUE_TO_LABEL_SUFFIX = [
         self::LOCAL => 'local',
         self::FAL_FOLDER => 'falFolder',
         self::REMOTE => 'remote',

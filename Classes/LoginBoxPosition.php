@@ -13,7 +13,7 @@ final class LoginBoxPosition
     /**
      * @var array<string, string>
      */
-    private const array VALUE_TO_LABEL_SUFFIX = [
+    private const VALUE_TO_LABEL_SUFFIX = [
         'center' => 'center',
         'top-left' => 'topLeft',
         'top-center' => 'topCenter',

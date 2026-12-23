@@ -39,27 +39,27 @@ use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 #[AsController]
 final readonly class LoginAppearanceController
 {
-    private const string FORM_NAME = 'id_be_login_settings';
+    private const FORM_NAME = 'id_be_login_settings';
 
     /** HTML id for the settings form; doc-header submit button uses the `form` attribute to target it. */
-    private const string FORM_ELEMENT_ID = 'id-be-login-settings-form';
+    private const FORM_ELEMENT_ID = 'id-be-login-settings-form';
 
     /** Same exception code as TYPO3 when LocalConfiguration (e.g. system/settings.php) is not writable. */
-    private const int LOCAL_CONFIGURATION_NOT_WRITABLE_CODE = 1346323822;
+    private const LOCAL_CONFIGURATION_NOT_WRITABLE_CODE = 1346323822;
 
-    private const string DEFAULT_LOGIN_BOX_OPACITY = '0.7';
+    private const DEFAULT_LOGIN_BOX_OPACITY = '0.7';
 
     /** Starter-package default footnote (two lines); aligned with {@see ext_conf_template.txt}. */
-    private const string DEFAULT_LOGIN_FOOTNOTE = "Made with ♥ in Carouge\nby Idéative";
+    private const DEFAULT_LOGIN_FOOTNOTE = "Made with ♥ in Carouge\nby Idéative";
 
-    private const int LOGIN_BOX_OPACITY_PERCENT_STEP = 5;
+    private const LOGIN_BOX_OPACITY_PERCENT_STEP = 5;
 
     /**
      * Active module tab ids (query / form field `idBeLoginTab`).
      *
      * @var list<string>
      */
-    private const array MODULE_TABS = ['images', 'logo', 'colors', 'loginbox', 'footnote', 'about'];
+    private const MODULE_TABS = ['images', 'logo', 'colors', 'loginbox', 'footnote', 'about'];
 
     public function __construct(
         private ModuleTemplateFactory $moduleTemplateFactory,

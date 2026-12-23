@@ -43,10 +43,10 @@ final readonly class LoginStyleApplicator
     /**
      * Bundled fallback when remote URL cannot be built, or when FAL folder mode has no usable images.
      */
-    private const string BUNDLED_FALLBACK_BACKGROUND_RESOURCE = 'EXT:id_be_login/Resources/Public/Pictures/road.webp';
+    private const BUNDLED_FALLBACK_BACKGROUND_RESOURCE = 'EXT:id_be_login/Resources/Public/Pictures/road.webp';
 
     /** @var list<string> */
-    private const array LOGIN_BACKGROUND_RASTER_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+    private const LOGIN_BACKGROUND_RASTER_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
 
     public function __construct(
         private LoginAppearanceBackendAlignment $loginAppearanceBackendAlignment,

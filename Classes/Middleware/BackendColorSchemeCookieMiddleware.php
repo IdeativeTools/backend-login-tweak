@@ -23,7 +23,7 @@ use TYPO3\CMS\Core\Routing\BackendEntryPointResolver;
  */
 final readonly class BackendColorSchemeCookieMiddleware implements MiddlewareInterface
 {
-    public const string COOKIE_NAME = 'id_be_login_be_color_scheme';
+    public const COOKIE_NAME = 'id_be_login_be_color_scheme';
 
     public function __construct(
         private BackendEntryPointResolver $backendEntryPointResolver,

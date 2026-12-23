@@ -11,12 +11,12 @@ namespace Ideative\T3BeLogin;
  */
 final class LoginRemoteBackgroundProvider
 {
-    public const string PICSUM = 'picsum';
+    public const PICSUM = 'picsum';
 
-    public const string DANIELPETRICA = 'danielpetrica';
+    public const DANIELPETRICA = 'danielpetrica';
 
     /** @var array<string, string> */
-    private const array VALUE_TO_LABEL_SUFFIX = [
+    private const VALUE_TO_LABEL_SUFFIX = [
         self::PICSUM => 'picsum',
         self::DANIELPETRICA => 'danielpetrica',
     ];

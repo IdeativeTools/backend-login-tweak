@@ -23,9 +23,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 final class LoginFootnoteExtConfField
 {
-    private const string EXTENSION_KEY = 'id_be_login';
+    private const EXTENSION_KEY = 'id_be_login';
 
-    private const string FIELD_KEY = 'loginFootnote';
+    private const FIELD_KEY = 'loginFootnote';
 
     /**
      * @param array{fieldName?: string, fieldValue?: string} $params
