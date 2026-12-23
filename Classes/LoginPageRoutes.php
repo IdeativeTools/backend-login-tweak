@@ -8,7 +8,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Routing\Route;
 
 /**
- * Backend routes that show the login card: login form, password reset and multi-factor authentication.
+ * Backend routes that show the login card: login form, password reset and multifactor authentication.
  */
 final class LoginPageRoutes
 {

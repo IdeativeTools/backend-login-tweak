@@ -42,7 +42,7 @@ final class LoginFootnoteExtConfField
                 $fieldValue = (string)$stored;
             }
         } catch (ExtensionConfigurationPathDoesNotExistException|ExtensionConfigurationExtensionNotConfiguredException) {
-            // Keep ext_conf default / empty until LocalConfiguration is synced.
+            // Keep ext_conf default / empty until the settings are stored.
         }
 
         $id = 'em-' . self::EXTENSION_KEY . '-' . self::FIELD_KEY;

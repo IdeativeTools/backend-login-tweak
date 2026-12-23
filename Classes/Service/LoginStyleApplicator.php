@@ -67,7 +67,7 @@ final readonly class LoginStyleApplicator
     }
 
     /**
-     * Password reset and multi-factor authentication pages: called before the core controller, which adds its own
+     * Password reset and multifactor authentication pages: called before the core controller, which adds its own
      * styles to the PageRenderer. The styles of the AssetCollector are printed after them, so ours win.
      *
      * @throws ExtensionConfigurationPathDoesNotExistException|RandomException
@@ -436,25 +436,12 @@ final readonly class LoginStyleApplicator
             $cardDeclarations[] = 'border-radius: ' . $radiusCss;
         }
 
-        $cardBlocks = [];
-        if ($cardDeclarations !== []) {
-            $cardBlocks[] = '.card.card-login { ' . implode('; ', $cardDeclarations) . '; }';
-        }
-        if ($opacityLayerCss !== '') {
-            $cardBlocks[] = trim($opacityLayerCss);
-        }
-        $cardCss = $cardBlocks !== [] ? implode("\n", $cardBlocks) : '';
-
-        $parts = array_filter(
-            [
-                $positionCss !== '' ? $positionCss : null,
-                $fillVarCss,
-                $cardCss !== '' ? $cardCss : null,
-            ],
-            static fn(?string $s): bool => $s !== null && $s !== ''
-        );
-
-        return trim(implode("\n", $parts));
+        return trim(implode("\n", array_filter([
+            $positionCss,
+            $fillVarCss,
+            '.card.card-login { ' . implode('; ', $cardDeclarations) . '; }',
+            trim($opacityLayerCss),
+        ], static fn(string $css): bool => $css !== '')));
     }
 
     /**
