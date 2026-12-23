@@ -17,8 +17,7 @@ use TYPO3\CMS\Core\Routing\BackendEntryPointResolver;
 
 /**
  * Persists the backend user's color scheme (dark / light / auto) in a cookie so the login page
- * can set {@code data-color-scheme} on {@code <html>}. Core only adds that attribute when a user
- * is logged in; without it, {@code light-dark()} follows the OS, so a TYPO3 "Dark" preference with
+ * can use it. Core only sets {@code data-color-scheme} on {@code <html>} when a user is logged in; without it, {@code light-dark()} follows the OS, so a TYPO3 "Dark" preference with
  * a light OS theme yields a white login card.
  */
 final readonly class BackendColorSchemeCookieMiddleware implements MiddlewareInterface
@@ -39,7 +38,12 @@ final readonly class BackendColorSchemeCookieMiddleware implements MiddlewareInt
             return $response;
         }
 
-        $scheme = (string)($user->uc['colorScheme'] ?? 'auto');
+        // Same rules as the core PageRenderer: user TSconfig can give a default color scheme, or impose one
+        $tsConfig = $user->getTSConfig()['setup.']['fields.'] ?? [];
+        $scheme = (string)($user->uc['colorScheme'] ?? $tsConfig['colorScheme'] ?? 'auto');
+        if ((string)($tsConfig['colorScheme.']['disabled'] ?? '0') === '1') {
+            $scheme = (string)($tsConfig['colorScheme'] ?? 'light');
+        }
         if (!in_array($scheme, ['auto', 'light', 'dark'], true)) {
             $scheme = 'auto';
         }
