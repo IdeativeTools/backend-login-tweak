@@ -6,7 +6,7 @@ return [
     'id_be_login' => [
         'parent' => 'system',
         'position' => ['after' => 'extensionmanager'],
-        'access' => 'admin',
+        'access' => 'systemMaintainer',
         'path' => '/module/system/login-appearance',
         'iconIdentifier' => 'module-id-be-login',
         'labels' => 'id_be_login.modules.login_appearance',
