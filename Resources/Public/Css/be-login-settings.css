@@ -15,6 +15,9 @@
 .id-be-login-pos-cell {
     width: 2.875rem;
     height: 2.875rem;
+    border: 1px solid var(--typo3-input-border-color, currentColor);
+    border-radius: var(--typo3-component-border-radius, 0.25rem);
+    background-color: var(--typo3-surface-container-low);
     cursor: pointer;
     transition:
         border-color 0.15s ease,
@@ -23,14 +26,14 @@
 }
 
 .id-be-login-pos-cell.id-be-login-pos-cell--selected {
-    border-color: var(--bs-primary, #0d6efd) !important;
-    background-color: var(--bs-primary-bg-subtle, rgba(13, 110, 253, 0.18)) !important;
-    box-shadow: inset 0 0 0 2px var(--bs-primary, #0d6efd);
+    border-color: var(--typo3-text-color-primary);
+    background-color: color-mix(in srgb, var(--typo3-text-color-primary), transparent 82%);
+    box-shadow: inset 0 0 0 2px var(--typo3-text-color-primary);
 }
 
-.id-be-login-pos-cell .form-check-input {
-    width: 1.125rem;
-    height: 1.125rem;
+/* The radio button is centered in its cell, without label text to align with */
+.id-be-login-pos-cell.form-check {
+    --typo3-form-check-top-correction: 0;
 }
 
 .id-be-login-position-select-col {
