@@ -57,16 +57,10 @@ final readonly class LoginAppearanceBackendAlignment
             $settings['loginButtonColor'] = $highlight;
         }
 
-        foreach (['loginLogoAlt' => 'loginLogoAlt', 'loginFootnote' => 'loginFootnote'] as $ourKey => $backendKey) {
-            if (($settings[$ourKey] ?? '') !== '') {
-                continue;
-            }
-            if (!array_key_exists($backendKey, $backend)) {
-                continue;
-            }
-            $value = trim((string)$backend[$backendKey]);
+        foreach (['loginLogoAlt', 'loginFootnote'] as $key) {
+            $value = trim((string)($backend[$key] ?? ''));
             if ($value !== '') {
-                $settings[$ourKey] = $value;
+                $settings[$key] = $value;
             }
         }
 
