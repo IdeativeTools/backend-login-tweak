@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Ideative\T3BeLogin\EventListener;
 
 use Ideative\T3BeLogin\LoginBackgroundSource;
+use Ideative\T3BeLogin\LoginPageRoutes;
 use Ideative\T3BeLogin\LoginRemoteBackgroundProvider;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
@@ -16,7 +17,7 @@ use TYPO3\CMS\Core\Security\ContentSecurityPolicy\UriValue;
 
 /**
  * Remote login backgrounds load cross-origin images (redirects included): the backend Content-Security-Policy
- * must allow the hosts of the chosen service, and only while the remote source is used.
+ * must allow the hosts of the chosen service, only on the login pages and only while the remote source is used.
  */
 #[AsEventListener(identifier: 'id-be-login/remote-background-policy')]
 final readonly class RemoteBackgroundPolicyListener
@@ -28,7 +29,7 @@ final readonly class RemoteBackgroundPolicyListener
 
     public function __invoke(PolicyMutatedEvent $event): void
     {
-        if (!$event->scope->type->isBackend()) {
+        if (!$event->scope->type->isBackend() || !LoginPageRoutes::isLoginPage($event->request)) {
             return;
         }
         try {

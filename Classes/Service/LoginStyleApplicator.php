@@ -21,6 +21,7 @@ use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotCon
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExistException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Core\Environment;
+use TYPO3\CMS\Core\Page\AssetCollector;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\Folder;
@@ -53,6 +54,7 @@ final readonly class LoginStyleApplicator
         private SystemResourceFactory $systemResourceFactory,
         private SystemResourcePublisherInterface $resourcePublisher,
         private StorageRepository $storageRepository,
+        private AssetCollector $assetCollector,
     ) {
     }
 
@@ -64,20 +66,46 @@ final readonly class LoginStyleApplicator
      */
     public function apply(ModifyPageLayoutOnLoginProviderSelectionEvent $event, PageRenderer $pageRenderer): void
     {
-        $request = $event->getRequest();
-        $this->addCssInlineBlockIfNonEmpty($pageRenderer, 'idBeLoginColorScheme', $this->buildColorSchemeStyles($request));
         $settings = $this->loginAppearanceBackendAlignment->mergeBackendIntoModuleSettings($this->loadSettings());
-        $this->mergeBackendLogoGlobals($settings);
+        $this->mergeBackendGlobals($settings);
         $this->applyLoginFootnoteOverride($event->getView(), $settings);
-        $this->addLoginFootnoteMultilineStyles($pageRenderer);
 
-        $this->addCssInlineBlockIfNonEmpty(
-            $pageRenderer,
-            'idBeLoginBackground',
-            $this->buildBackgroundStyles($request, $settings)
-        );
-        $this->addCssInlineBlockIfNonEmpty($pageRenderer, 'idBeLoginButton', $this->buildButtonColorStyles($settings));
-        $this->addCssInlineBlockIfNonEmpty($pageRenderer, 'idBeLoginBox', $this->buildLoginBoxStyles($settings));
+        foreach ($this->buildStyles($event->getRequest(), $settings) as $name => $css) {
+            $pageRenderer->addCssInlineBlock($name, $css, null, false, true);
+        }
+    }
+
+    /**
+     * Password reset and multi-factor authentication pages: called before the core controller, which adds its own
+     * styles to the PageRenderer. The styles of the AssetCollector are printed after them, so ours win.
+     *
+     * @throws ExtensionConfigurationPathDoesNotExistException|RandomException
+     */
+    public function applyWithoutEvent(ServerRequestInterface $request): void
+    {
+        $settings = $this->loginAppearanceBackendAlignment->mergeBackendIntoModuleSettings($this->loadSettings());
+        $this->mergeBackendGlobals($settings);
+
+        foreach ($this->buildStyles($request, $settings) as $name => $css) {
+            $this->assetCollector->addInlineStyleSheet($name, $css, [], ['priority' => true, 'csp' => true]);
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $settings
+     * @return array<string, string> CSS by block name, without empty blocks
+     * @throws RandomException
+     */
+    private function buildStyles(ServerRequestInterface $request, array $settings): array
+    {
+        return array_filter([
+            'idBeLoginColorScheme' => $this->buildColorSchemeStyles($request),
+            // Line breaks of the textarea are kept inside the core paragraph
+            'idBeLoginFootnoteNewlines' => '.typo3-login-footnote p { white-space: pre-line; }',
+            'idBeLoginBackground' => $this->buildBackgroundStyles($request, $settings),
+            'idBeLoginButton' => $this->buildButtonColorStyles($settings),
+            'idBeLoginBox' => $this->buildLoginBoxStyles($settings),
+        ], static fn(string $css): bool => $css !== '');
     }
 
     /**
@@ -106,25 +134,24 @@ final readonly class LoginStyleApplicator
     }
 
     /**
+     * The core reads the logo, its alternative text and the footnote from the EXT:backend settings: give it the
+     * values of this extension for the current request, they are not stored there before the first save.
+     *
      * @param array<string, mixed> $settings
      */
-    private function mergeBackendLogoGlobals(array $settings): void
+    private function mergeBackendGlobals(array $settings): void
     {
-        $logo = trim((string)($settings['loginLogo'] ?? ''));
-        $logoAlt = trim((string)($settings['loginLogoAlt'] ?? ''));
-        if ($logo === '') {
-            return;
-        }
-
         if (!isset($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend'])
             || !is_array($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend'])
         ) {
             $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend'] = [];
         }
 
-        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend']['loginLogo'] = $logo;
-        if ($logoAlt !== '') {
-            $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend']['loginLogoAlt'] = $logoAlt;
+        foreach (['loginLogo', 'loginLogoAlt', 'loginFootnote'] as $key) {
+            $value = trim((string)($settings[$key] ?? ''));
+            if ($value !== '') {
+                $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend'][$key] = $value;
+            }
         }
     }
 
@@ -142,28 +169,6 @@ final readonly class LoginStyleApplicator
         }
         $footnote = str_replace(["\r\n", "\r"], "\n", strip_tags($footnote));
         $view->assign('loginFootnote', $footnote);
-    }
-
-    /**
-     * Footnote presentation: default 0.50 opacity; pre-line so textarea line breaks render inside the core paragraph.
-     */
-    private function addLoginFootnoteMultilineStyles(PageRenderer $pageRenderer): void
-    {
-        $pageRenderer->addCssInlineBlock(
-            'idBeLoginFootnoteNewlines',
-            '.typo3-login-footnote { opacity: 0.50; }
-.typo3-login-footnote p { white-space: pre-line; }',
-            null,
-            false,
-            true
-        );
-    }
-
-    private function addCssInlineBlockIfNonEmpty(PageRenderer $pageRenderer, string $name, string $css): void
-    {
-        if ($css !== '') {
-            $pageRenderer->addCssInlineBlock($name, $css, null, false, true);
-        }
     }
 
     /**
