@@ -52,6 +52,8 @@ final readonly class LoginAppearanceSettingsPersistence
 
         $backend['loginBackgroundImage'] = $settings['loginBackgroundImage'] ?? '';
         $backend['loginLogo'] = $settings['loginLogo'] ?? '';
+        $backend['loginLogoAlt'] = $settings['loginLogoAlt'] ?? '';
+        $backend['loginFootnote'] = $settings['loginFootnote'] ?? '';
         $backend['loginHighlightColor'] = $settings['loginButtonColor'] ?? '';
 
         $this->extensionConfiguration->set('backend', $backend);

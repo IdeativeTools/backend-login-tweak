@@ -162,7 +162,7 @@ Switzerland</source>
 				<source>Login screen footnote</source>
 			</trans-unit>
 			<trans-unit id="settings.loginFootnote.hint" resname="settings.loginFootnote.hint">
-				<source>Short text shown below the login card (TYPO3 copyright area). HTML is stripped; line breaks are preserved. Leave empty to use the backend extension footnote setting if configured. A non-empty value here overrides it on the login page.</source>
+				<source>Short text shown below the login card (TYPO3 copyright area). HTML is stripped; line breaks are preserved. Leave empty for no footnote. Saving also updates the footnote setting of the backend extension.</source>
 			</trans-unit>
 			<trans-unit id="settings.loginLogo" resname="settings.loginLogo">
 				<source>Login logo</source>

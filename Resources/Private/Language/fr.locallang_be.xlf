@@ -216,8 +216,8 @@ Suisse</target>
 				<target>Note de bas de page (écran de connexion)</target>
 			</trans-unit>
 			<trans-unit id="settings.loginFootnote.hint" resname="settings.loginFootnote.hint">
-				<source>Short text shown below the login card (TYPO3 copyright area). HTML is stripped; line breaks are preserved. Leave empty to use the backend extension footnote setting if configured. A non-empty value here overrides it on the login page.</source>
-				<target>Texte court affiché sous la carte de connexion (zone de copyright TYPO3). Le HTML est supprimé ; les sauts de ligne sont conservés. Laisser vide pour utiliser la note de bas de page de l’extension backend si elle est définie. Une valeur non vide ici la remplace sur la page de connexion.</target>
+				<source>Short text shown below the login card (TYPO3 copyright area). HTML is stripped; line breaks are preserved. Leave empty for no footnote. Saving also updates the footnote setting of the backend extension.</source>
+				<target>Texte court affiché sous la carte de connexion (zone de copyright TYPO3). Le HTML est supprimé ; les sauts de ligne sont conservés. Laisser vide pour ne pas afficher de note. L’enregistrement met aussi à jour la note de bas de page de l’extension backend.</target>
 			</trans-unit>
 			<trans-unit id="settings.loginLogo" resname="settings.loginLogo">
 				<source>Login logo</source>
