@@ -258,7 +258,7 @@ final readonly class LoginStyleApplicator
             .card-login { border: 0; }
             .typo3-login { background-image: ' . $backgroundImageValue . ';' . $typo3LoginExtras . '
             }
-            .typo3-login-footnote { background-color: #000000; color: #ffffff; }
+            .typo3-login-footnote { background-color: rgba(0, 0, 0, 0.6); color: #ffffff; }
         ';
     }
 
