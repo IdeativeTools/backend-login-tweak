@@ -156,8 +156,8 @@ Suisse</target>
 				<target>Opacité de l’encadré de connexion</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxOpacity.hint" resname="settings.loginBoxOpacity.hint">
-				<source>Opacity of the login panel background in 5% steps from 0% (fully transparent blend) to 100% (opaque). Only the card surface is blended; text and controls stay solid. Default is 55%.</source>
-				<target>Opacité du fond du panneau de connexion par pas de 5 %, de 0 % (fusion entièrement transparente) à 100 % (opaque). Seule la surface de la carte est mélangée ; le texte et les contrôles restent opaques. La valeur par défaut est 55 %.</target>
+				<source>Opacity of the login panel background in 5% steps from 0% (fully transparent blend) to 100% (opaque). Only the card surface is blended; text and controls stay solid. Default is 70%.</source>
+				<target>Opacité du fond du panneau de connexion par pas de 5 %, de 0 % (fusion entièrement transparente) à 100 % (opaque). Seule la surface de la carte est mélangée ; le texte et les contrôles restent opaques. La valeur par défaut est 70 %.</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxPosition" resname="settings.loginBoxPosition">
 				<source>Login box position</source>

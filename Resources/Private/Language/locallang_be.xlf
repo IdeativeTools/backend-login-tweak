@@ -117,7 +117,7 @@ Switzerland</source>
 				<source>Login box opacity</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxOpacity.hint" resname="settings.loginBoxOpacity.hint">
-				<source>Opacity of the login panel background in 5% steps from 0% (fully transparent blend) to 100% (opaque). Only the card surface is blended; text and controls stay solid. Default is 55%.</source>
+				<source>Opacity of the login panel background in 5% steps from 0% (fully transparent blend) to 100% (opaque). Only the card surface is blended; text and controls stay solid. Default is 70%.</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxPosition" resname="settings.loginBoxPosition">
 				<source>Login box position</source>
