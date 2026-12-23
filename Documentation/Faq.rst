@@ -35,6 +35,28 @@ Frequently Asked Questions (FAQ)
         - ``EXT:id_be_login/Resources/Public/Pictures/road.webp``
         - ``EXT:id_be_login/Resources/Public/Pictures/Ideative-logo.svg``
 
+    ..  accordion-item:: Why do I not see the module?
+        :name: module-access
+        :header-level: 2
+
+        It is reserved for system maintainers, because saving writes the
+        settings file of TYPO3. A system maintainer can give this right to
+        another administrator in **System > Settings**.
+
+    ..  accordion-item:: Why is my logo or background image not displayed?
+        :name: image-not-displayed
+        :header-level: 2
+
+        Save the module again: a warning is shown if the file was not found, is
+        not public or is on another site. See :ref:`configuration-checks`.
+
+    ..  accordion-item:: How can I change the language of the module?
+        :name: module-language
+        :header-level: 2
+
+        It follows the language of your backend account. See
+        :ref:`configuration-languages`.
+
     ..  accordion-item:: Where to get help?
         :name: help
         :header-level: 2

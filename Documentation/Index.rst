@@ -4,13 +4,18 @@
 T3 backend login tweaks
 =======================
 
-..  figure:: images/Login-appearance-module.jpg
+..  figure:: Images/Login-appearance-module.jpg
     :alt: Login appearance backend module
     :width: 300px
     :class: with-border
 
 Backend module to customize the TYPO3 backend login appearance
-through **System > Login appearance**.
+through **System > Login appearance**: background image, logo, colors, login box
+and footnote. The appearance applies to the login form and to the password reset
+and multi-factor authentication pages.
+
+The module is available in English, French, German, Spanish and Italian. See
+:ref:`configuration-languages`.
 
 ..  toctree::
     :glob:
@@ -37,7 +42,7 @@ through **System > Login appearance**.
 
     ..  card:: :ref:`Configuration <configuration>`
 
-                Learn how to configure this extension.
+        Learn how to configure this extension.
 
     ..  card:: :ref:`Frequently Asked Questions (FAQ) <faq>`
 
@@ -52,23 +57,20 @@ through **System > Login appearance**.
 Screenshots
 ===========
 
-..  figure:: images/Backend-login-sample1.jpg
-    :alt: Login appearance backend module sample
+..  figure:: Images/Backend-login-sample1.jpg
+    :alt: Login page with the default settings
     :class: with-border
 
-    Login appearance module sample 1.
+    Login page with the default settings.
 
-..  figure:: images/Backend-login-sample2.jpg
-    :alt: Login appearance backend module sample 2
+..  figure:: Images/Backend-login-sample2.jpg
+    :alt: The password reset page has the same appearance
     :class: with-border
 
-    Login appearance module sample 2.
+    The password reset page has the same appearance.
 
-..  figure:: images/Backend-login-sample3.jpg
-    :alt: Login appearance backend module sample 3
+..  figure:: Images/Backend-login-sample3.jpg
+    :alt: Dark login box on the right: the texts turn white
     :class: with-border
 
-    Login appearance module sample 3.
-
-
-
+    Dark login box on the right: the texts turn white.
