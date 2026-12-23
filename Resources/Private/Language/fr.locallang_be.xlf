@@ -116,8 +116,8 @@ Suisse</target>
 				<target>Image de fond</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundImage.hint" resname="settings.loginBackgroundImage.hint">
-				<source>Path to an image (JPG, PNG, WebP, …) inside an extension or another resolvable public resource identifier. Empty here uses the backend extension’s login background setting if configured.</source>
-				<target>Chemin vers une image (JPG, PNG, WebP, …) dans une extension ou un autre identifiant de ressource publique résolvable. Laisser vide pour utiliser le réglage d’image de fond de connexion de l’extension backend s’il est défini.</target>
+				<source>Path to an image (JPG, PNG, WebP, …) inside an extension or another resolvable public resource identifier. Leave empty for no background image.</source>
+				<target>Chemin vers une image (JPG, PNG, WebP, …) dans une extension ou un autre identifiant de ressource publique résolvable. Laisser vide pour ne pas afficher d’image de fond.</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundRemoteProvider" resname="settings.loginBackgroundRemoteProvider">
 				<source>Random image service</source>
@@ -244,8 +244,8 @@ Suisse</target>
 				<target>Logo de connexion</target>
 			</trans-unit>
 			<trans-unit id="settings.loginLogo.hint" resname="settings.loginLogo.hint">
-				<source>SVG or raster image path. SVG is inlined and sanitized like the core login logo handling. Empty here uses the backend extension’s login logo setting if configured.</source>
-				<target>Chemin vers une image SVG ou matricielle. Le SVG est intégré et assaini comme pour le logo de connexion du noyau. Laisser vide pour utiliser le réglage du logo de connexion de l’extension backend s’il est défini.</target>
+				<source>SVG or raster image path. SVG is inlined and sanitized like the core login logo handling. Leave empty for the TYPO3 logo.</source>
+				<target>Chemin vers une image SVG ou matricielle. Le SVG est intégré et assaini comme pour le logo de connexion du noyau. Laisser vide pour utiliser le logo TYPO3.</target>
 			</trans-unit>
 			<trans-unit id="settings.loginLogoAlt" resname="settings.loginLogoAlt">
 				<source>Logo alternative text</source>

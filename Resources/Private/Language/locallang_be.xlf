@@ -87,7 +87,7 @@ Switzerland</source>
 				<source>Background image</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundImage.hint" resname="settings.loginBackgroundImage.hint">
-				<source>Path to an image (JPG, PNG, WebP, …) inside an extension or another resolvable public resource identifier. Empty here uses the backend extension’s login background setting if configured.</source>
+				<source>Path to an image (JPG, PNG, WebP, …) inside an extension or another resolvable public resource identifier. Leave empty for no background image.</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundRemoteProvider" resname="settings.loginBackgroundRemoteProvider">
 				<source>Random image service</source>
@@ -183,7 +183,7 @@ Switzerland</source>
 				<source>Login logo</source>
 			</trans-unit>
 			<trans-unit id="settings.loginLogo.hint" resname="settings.loginLogo.hint">
-				<source>SVG or raster image path. SVG is inlined and sanitized like the core login logo handling. Empty here uses the backend extension’s login logo setting if configured.</source>
+				<source>SVG or raster image path. SVG is inlined and sanitized like the core login logo handling. Leave empty for the TYPO3 logo.</source>
 			</trans-unit>
 			<trans-unit id="settings.loginLogoAlt" resname="settings.loginLogoAlt">
 				<source>Logo alternative text</source>
