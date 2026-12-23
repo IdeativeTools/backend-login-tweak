@@ -25,7 +25,10 @@
 	},
 	"extra": {
 		"typo3/cms": {
-			"extension-key": "id_be_login"
+			"extension-key": "id_be_login",
+			"Package": {
+				"providesPackages": {}
+			}
 		}
 	}
 }
