@@ -15,22 +15,16 @@ use Ideative\T3BeLogin\Middleware\BackendColorSchemeCookieMiddleware;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use Random\RandomException;
-use Throwable;
 use TYPO3\CMS\Backend\LoginProvider\Event\ModifyPageLayoutOnLoginProviderSelectionEvent;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExistException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
-use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Page\AssetCollector;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Core\Resource\File;
-use TYPO3\CMS\Core\Resource\Folder;
-use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\SystemResource\Exception\SystemResourceException;
 use TYPO3\CMS\Core\SystemResource\Publishing\SystemResourcePublisherInterface;
 use TYPO3\CMS\Core\SystemResource\SystemResourceFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Utility\PathUtility;
 use TYPO3\CMS\Core\View\ViewInterface;
 
 /**
@@ -44,16 +38,13 @@ final readonly class LoginStyleApplicator
      */
     private const BUNDLED_FALLBACK_BACKGROUND_RESOURCE = 'EXT:id_be_login/Resources/Public/Pictures/road.webp';
 
-    /** @var list<string> */
-    private const LOGIN_BACKGROUND_RASTER_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
-
     public function __construct(
         private LoginAppearanceBackendAlignment $loginAppearanceBackendAlignment,
         private ExtensionConfiguration $extensionConfiguration,
         private LoggerInterface $logger,
         private SystemResourceFactory $systemResourceFactory,
         private SystemResourcePublisherInterface $resourcePublisher,
-        private StorageRepository $storageRepository,
+        private LoginBackgroundFolder $loginBackgroundFolder,
         private AssetCollector $assetCollector,
     ) {
     }
@@ -312,7 +303,7 @@ final readonly class LoginStyleApplicator
     }
 
     /**
-     * Random public URL for a raster file in the folder (non-recursive), or bundled road.webp.
+     * Random image of the folder, or bundled road.webp.
      * Appends a per-request query argument like remote URLs so browsers do not reuse one cached image for every load.
      *
      * @throws RandomException
@@ -321,59 +312,11 @@ final readonly class LoginStyleApplicator
         ServerRequestInterface $request,
         string $combinedFolderIdentifier
     ): string {
-        if ($combinedFolderIdentifier === '') {
-            return $this->withLoginBackgroundCacheBuster($this->resolveBundledRoadFallbackUri($request));
-        }
+        $url = $this->loginBackgroundFolder->pickRandomImageUrl($combinedFolderIdentifier);
 
-        $parsed = $this->parseCombinedFolderIdentifier($combinedFolderIdentifier);
-        if ($parsed === null) {
-            return $this->withLoginBackgroundCacheBuster($this->resolveBundledRoadFallbackUri($request));
-        }
-
-        try {
-            $folderIdentifier = $parsed['folderIdentifier'];
-            $storage = $this->storageRepository->getStorageObject($parsed['storageUid'], [], $folderIdentifier);
-        } catch (Throwable $e) {
-            $this->logger->notice(
-                'id_be_login: FAL login background storage for folder "{folder}" could not be resolved.',
-                [
-                    'folder' => $combinedFolderIdentifier,
-                    'exception' => $e,
-                ]
-            );
-
-            return $this->withLoginBackgroundCacheBuster($this->resolveBundledRoadFallbackUri($request));
-        }
-
-        // Backend login is rendered without an authenticated BE user. StoragePermissionsAspect then enables
-        // permission evaluation on storages, so normal FAL APIs deny folder reads (no file mounts) and we
-        // always fell back to road.webp. Disable evaluation only while resolving this public login background.
-        $previousEvaluatePermissions = $storage->getEvaluatePermissions();
-        $storage->setEvaluatePermissions(false);
-        try {
-            $folder = $storage->getFolder($folderIdentifier);
-            $candidates = $this->listRasterImagesInFolder($folder);
-            if ($candidates === []) {
-                return $this->withLoginBackgroundCacheBuster($this->resolveBundledRoadFallbackUri($request));
-            }
-
-            $file = $candidates[random_int(0, count($candidates) - 1)];
-            $publicUrl = $file->getPublicUrl();
-            if ($publicUrl === null || $publicUrl === '') {
-                return $this->withLoginBackgroundCacheBuster($this->resolveBundledRoadFallbackUri($request));
-            }
-
-            return $this->withLoginBackgroundCacheBuster($publicUrl);
-        } catch (Throwable $e) {
-            $this->logger->notice('id_be_login: FAL login background folder "{folder}" could not be read.', [
-                'folder' => $combinedFolderIdentifier,
-                'exception' => $e,
-            ]);
-
-            return $this->withLoginBackgroundCacheBuster($this->resolveBundledRoadFallbackUri($request));
-        } finally {
-            $storage->setEvaluatePermissions($previousEvaluatePermissions);
-        }
+        return $this->withLoginBackgroundCacheBuster(
+            $url !== '' ? $url : $this->resolveBundledRoadFallbackUri($request)
+        );
     }
 
     /**
@@ -391,58 +334,6 @@ final readonly class LoginStyleApplicator
         $param = 'idBeLoginRand=' . $nonce;
 
         return str_contains($url, '?') ? $url . '&' . $param : $url . '?' . $param;
-    }
-
-    /**
-     * Same rules as {@see \TYPO3\CMS\Core\Resource\ResourceFactory::getFolderObjectFromCombinedIdentifier()}.
-     *
-     * @return array{storageUid: int, folderIdentifier: string}|null
-     */
-    private function parseCombinedFolderIdentifier(string $identifier): ?array
-    {
-        $parts = GeneralUtility::trimExplode(':', $identifier);
-        if ($parts === []) {
-            return null;
-        }
-
-        if (count($parts) === 2) {
-            return [
-                'storageUid' => (int)$parts[0],
-                'folderIdentifier' => $parts[1],
-            ];
-        }
-
-        $folderIdentifier = $parts[0];
-        if (str_starts_with($folderIdentifier, Environment::getPublicPath() . '/')) {
-            $folderIdentifier = PathUtility::stripPathSitePrefix($parts[0]);
-        }
-
-        return [
-            'storageUid' => 0,
-            'folderIdentifier' => $folderIdentifier,
-        ];
-    }
-
-    /**
-     * @return list<File>
-     */
-    private function listRasterImagesInFolder(Folder $folder): array
-    {
-        // Login has no backend user file-list context; storage/user filters would hide most files → use full folder listing.
-        $files = $folder->getFiles(0, 0, Folder::FILTER_MODE_NO_FILTERS);
-        $out = [];
-        foreach ($files as $file) {
-            if (!$file instanceof File || $file->isMissing()) {
-                continue;
-            }
-            $ext = strtolower($file->getExtension());
-            if (!in_array($ext, self::LOGIN_BACKGROUND_RASTER_EXTENSIONS, true)) {
-                continue;
-            }
-            $out[] = $file;
-        }
-
-        return $out;
     }
 
     /**
