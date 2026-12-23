@@ -436,17 +436,19 @@ final readonly class LoginStyleApplicator
         $color = GeneralUtility::sanitizeCssVariableValue($highlightColor);
         $hsl = static fn(int $lDelta): string => 'hsl(from ' . $color . ' h s calc(l - ' . $lDelta . '))';
 
+        $textColor = LoginHexColor::isLight($highlightColor) ? '#000' : '#fff';
+
         $btnDeclarations = [
-            '--typo3-btn-color: #fff;',
+            '--typo3-btn-color: ' . $textColor . ';',
             '--typo3-btn-bg: ' . $color . ';',
             '--typo3-btn-border-color: ' . $hsl(5) . ';',
-            '--typo3-btn-hover-color: #fff;',
+            '--typo3-btn-hover-color: ' . $textColor . ';',
             '--typo3-btn-hover-bg: ' . $hsl(3) . ';',
             '--typo3-btn-hover-border-color: ' . $hsl(8) . ';',
-            '--typo3-btn-focus-color: #fff;',
+            '--typo3-btn-focus-color: ' . $textColor . ';',
             '--typo3-btn-focus-bg: ' . $hsl(6) . ';',
             '--typo3-btn-focus-border-color: ' . $hsl(11) . ';',
-            '--typo3-btn-disabled-color: #fff;',
+            '--typo3-btn-disabled-color: ' . $textColor . ';',
             '--typo3-btn-disabled-bg: ' . $color . ';',
             '--typo3-btn-disabled-border-color: ' . $hsl(5) . ';',
         ];
@@ -483,6 +485,13 @@ final readonly class LoginStyleApplicator
 
         $cardDeclarations = [];
         $opacityLayerCss = '';
+
+        // Custom color: the texts and fields follow the color scheme that suits it, whatever the scheme of the
+        // page. When the card is mostly transparent, its color no longer tells which texts are readable.
+        $customColor = trim((string)($settings['loginBoxBackgroundColor'] ?? ''));
+        if ($opacity >= 0.5 && LoginHexColor::isValid($customColor)) {
+            $cardDeclarations[] = 'color-scheme: only ' . (LoginHexColor::isLight($customColor) ? 'light' : 'dark');
+        }
 
         // Fade the card surface only: ::before uses --id-be-login-login-box-fill (custom hex or white/black per scheme).
         if ($opacity < 1.0 - 1.0e-6) {

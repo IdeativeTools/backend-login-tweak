@@ -140,8 +140,8 @@ Suisse</target>
 				<target>Fond de l’encadré de connexion</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxBackgroundColor.hint" resname="settings.loginBoxBackgroundColor.hint">
-				<source>Fill color behind the login card. Leave empty to use white in light mode and black in dark mode (matching the login page color scheme). A hex color here overrides that for both modes.</source>
-				<target>Couleur de remplissage derrière la carte de connexion. Laisser vide pour utiliser le blanc en mode clair et le noir en mode sombre (comme le schéma de couleurs de la page de connexion). Une couleur hexadécimale ici remplace ce comportement pour les deux modes.</target>
+				<source>Fill color behind the login card. Leave empty to use white in light mode and black in dark mode (matching the login page color scheme). A hex color here overrides that for both modes; from 50% opacity, the texts and fields become dark or light to stay readable on it.</source>
+				<target>Couleur de remplissage derrière la carte de connexion. Laisser vide pour utiliser le blanc en mode clair et le noir en mode sombre (comme le schéma de couleurs de la page de connexion). Une couleur hexadécimale ici remplace ce comportement pour les deux modes ; à partir de 50 % d’opacité, les textes et les champs deviennent foncés ou clairs pour rester lisibles.</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxBorderRadius" resname="settings.loginBoxBorderRadius">
 				<source>Login box corner radius (px)</source>

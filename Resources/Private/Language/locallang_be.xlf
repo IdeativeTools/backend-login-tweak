@@ -105,7 +105,7 @@ Switzerland</source>
 				<source>Login box background</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxBackgroundColor.hint" resname="settings.loginBoxBackgroundColor.hint">
-				<source>Fill color behind the login card. Leave empty to use white in light mode and black in dark mode (matching the login page color scheme). A hex color here overrides that for both modes.</source>
+				<source>Fill color behind the login card. Leave empty to use white in light mode and black in dark mode (matching the login page color scheme). A hex color here overrides that for both modes; from 50% opacity, the texts and fields become dark or light to stay readable on it.</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBoxBorderRadius" resname="settings.loginBoxBorderRadius">
 				<source>Login box corner radius (px)</source>

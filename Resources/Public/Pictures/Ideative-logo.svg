@@ -3,10 +3,9 @@
      viewBox="0 0 280 100" style="enable-background:new 0 0 280 100;" xml:space="preserve">
 <style type="text/css">
 	.idg { fill: #6BE6B0; }
-    .idt { fill: #000000; }
-    @media (prefers-color-scheme: dark) {
-        .idt { fill: #FFFFFF; }
-    }
+    /* Follows the color scheme of the element around the inlined logo (login box) or of the image */
+    svg:root { color-scheme: light dark; }
+    .idt { fill: light-dark(#000000, #FFFFFF); }
 </style>
     <title>Idéative</title>
     <g>
