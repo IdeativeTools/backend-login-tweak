@@ -15,8 +15,6 @@ use Ideative\T3BeLogin\Middleware\BackendColorSchemeCookieMiddleware;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use Random\RandomException;
-use ReflectionException;
-use ReflectionProperty;
 use Throwable;
 use TYPO3\CMS\Backend\LoginProvider\Event\ModifyPageLayoutOnLoginProviderSelectionEvent;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
@@ -67,7 +65,7 @@ final readonly class LoginStyleApplicator
     public function apply(ModifyPageLayoutOnLoginProviderSelectionEvent $event, PageRenderer $pageRenderer): void
     {
         $request = $event->getRequest();
-        $this->applyLoginDocumentColorSchemeFromCookie($request, $pageRenderer);
+        $this->addCssInlineBlockIfNonEmpty($pageRenderer, 'idBeLoginColorScheme', $this->buildColorSchemeStyles($request));
         $settings = $this->loginAppearanceBackendAlignment->mergeBackendIntoModuleSettings($this->loadSettings());
         $this->mergeBackendLogoGlobals($settings);
         $this->applyLoginFootnoteOverride($event->getView(), $settings);
@@ -83,44 +81,14 @@ final readonly class LoginStyleApplicator
     }
 
     /**
-     * Align login HTML with the last known backend color scheme (see {@see BackendColorSchemeCookieMiddleware}).
+     * Align the login page with the last known backend color scheme (see {@see BackendColorSchemeCookieMiddleware}).
+     * Same declaration as the core rule for html[data-color-scheme], which is only set for logged-in users.
      */
-    private function applyLoginDocumentColorSchemeFromCookie(
-        ServerRequestInterface $request,
-        PageRenderer $pageRenderer
-    ): void {
-        $scheme = $request->getCookieParams()[BackendColorSchemeCookieMiddleware::COOKIE_NAME] ?? '';
-        if ($scheme !== 'dark' && $scheme !== 'light') {
-            return;
-        }
-
-        // PageRenderer::getHtmlTag() is deprecated in v14.3; there is no replacement reader yet.
-        // Read the current tag so we only append data-color-scheme and preserve e.g. data-theme on logout.
-        $html = $this->readPageRendererHtmlTag($pageRenderer);
-        if (str_contains($html, 'data-color-scheme=')) {
-            return;
-        }
-
-        $attr = htmlspecialchars($scheme, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        if (preg_match('/^<html\s([^>]*)>$/i', $html, $matches)) {
-            $pageRenderer->setHtmlTag('<html ' . trim($matches[1]) . ' data-color-scheme="' . $attr . '">');
-
-            return;
-        }
-        if (preg_match('/^<html>$/i', $html)) {
-            $pageRenderer->setHtmlTag('<html data-color-scheme="' . $attr . '">');
-        }
-    }
-
-    private function readPageRendererHtmlTag(PageRenderer $pageRenderer): string
+    private function buildColorSchemeStyles(ServerRequestInterface $request): string
     {
-        try {
-            $property = new ReflectionProperty(PageRenderer::class, 'htmlTag');
+        $scheme = $request->getCookieParams()[BackendColorSchemeCookieMiddleware::COOKIE_NAME] ?? '';
 
-            return trim((string)$property->getValue($pageRenderer));
-        } catch (ReflectionException) {
-            return '<html lang="en">';
-        }
+        return in_array($scheme, ['light', 'dark'], true) ? 'html:root { color-scheme: only ' . $scheme . '; }' : '';
     }
 
     /**
@@ -690,8 +658,6 @@ final readonly class LoginStyleApplicator
             return '.typo3-login { --id-be-login-login-box-fill: ' . $c . '; }';
         }
 
-        return 'html[data-color-scheme="light"] .typo3-login { --id-be-login-login-box-fill: #ffffff; }' . "\n"
-            . 'html[data-color-scheme="dark"] .typo3-login { --id-be-login-login-box-fill: #000000; }' . "\n"
-            . 'html:not([data-color-scheme]) .typo3-login { --id-be-login-login-box-fill: light-dark(#ffffff, #000000); }';
+        return '.typo3-login { --id-be-login-login-box-fill: light-dark(#ffffff, #000000); }';
     }
 }
