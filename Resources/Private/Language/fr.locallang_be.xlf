@@ -39,6 +39,22 @@ Suisse</target>
 				<source>%1$s: “%2$s” is not a valid color (expected: #rgb or #rrggbb). The previous color is kept.</source>
 				<target>%1$s : « %2$s » n’est pas une couleur valide (format attendu : #rgb ou #rrggbb). La couleur précédente est conservée.</target>
 			</trans-unit>
+			<trans-unit id="module.flash.resource.external" resname="module.flash.resource.external">
+				<source>%1$s: “%2$s” is on another host. The security policy (CSP) of the backend blocks external images: use a file of this site.</source>
+				<target>%1$s : « %2$s » se trouve sur un autre site. La politique de sécurité (CSP) du backend bloque les images externes : utilisez un fichier de ce site.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.folderWithoutImages" resname="module.flash.resource.folderWithoutImages">
+				<source>%1$s: no JPG, PNG or WebP image was found in “%2$s”. The login page shows the bundled image instead.</source>
+				<target>%1$s : aucune image JPG, PNG ou WebP trouvée dans « %2$s ». La page de connexion affiche l’image fournie à la place.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.notImage" resname="module.flash.resource.notImage">
+				<source>%1$s: “%2$s” is not an image.</source>
+				<target>%1$s : « %2$s » n’est pas une image.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.notFound" resname="module.flash.resource.notFound">
+				<source>%1$s: “%2$s” was not found or is not public. The login page may show a default image, or none.</source>
+				<target>%1$s : « %2$s » est introuvable ou n’est pas public. La page de connexion peut afficher une image par défaut, ou aucune.</target>
+			</trans-unit>
 			<trans-unit id="module.flash.invalidToken" resname="module.flash.invalidToken">
 				<source>The form token was invalid. Please try again.</source>
 				<target>Le jeton du formulaire était invalide. Veuillez réessayer.</target>

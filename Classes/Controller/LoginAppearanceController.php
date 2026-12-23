@@ -10,6 +10,7 @@ use Ideative\T3BeLogin\LoginHexColor;
 use Ideative\T3BeLogin\LoginRemoteBackgroundProvider;
 use Ideative\T3BeLogin\Service\LoginAppearanceBackendAlignment;
 use Ideative\T3BeLogin\Service\LoginAppearanceSettingsPersistence;
+use Ideative\T3BeLogin\Service\LoginResourceCheck;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
@@ -66,6 +67,7 @@ final readonly class LoginAppearanceController
         private ExtensionConfiguration $extensionConfiguration,
         private LoginAppearanceBackendAlignment $loginAppearanceBackendAlignment,
         private LoginAppearanceSettingsPersistence $loginAppearanceSettingsPersistence,
+        private LoginResourceCheck $loginResourceCheck,
         private FormProtectionFactory $formProtectionFactory,
         private FlashMessageService $flashMessageService,
         private UriBuilder $uriBuilder,
@@ -159,8 +161,33 @@ final readonly class LoginAppearanceController
             'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:module.flash.saved',
             ContextualFeedbackSeverity::OK
         );
+        $this->warnAboutUnusableResources($request, $settings);
 
         return new RedirectResponse($this->buildModuleUri($activeTab), 303);
+    }
+
+    /**
+     * @param array<string, string> $settings
+     */
+    private function warnAboutUnusableResources(ServerRequestInterface $request, array $settings): void
+    {
+        $host = $request->getUri()->getAuthority();
+        $problems = ['loginLogo' => $this->loginResourceCheck->findProblem($settings['loginLogo'], $host)];
+        if ($settings['loginBackgroundSource'] === LoginBackgroundSource::LOCAL) {
+            $problems['loginBackgroundImage'] = $this->loginResourceCheck->findProblem(
+                $settings['loginBackgroundImage'],
+                $host
+            );
+        } elseif ($settings['loginBackgroundSource'] === LoginBackgroundSource::FAL_FOLDER) {
+            $problems['loginBackgroundFalFolder'] = $this->loginResourceCheck->findFolderProblem(
+                $settings['loginBackgroundFalFolder']
+            );
+        }
+        foreach ($problems as $field => $problem) {
+            if ($problem !== null) {
+                $this->addFieldWarning('module.flash.resource.' . $problem, $field, $settings[$field]);
+            }
+        }
     }
 
     /**

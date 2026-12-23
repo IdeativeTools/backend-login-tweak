@@ -29,6 +29,18 @@ Switzerland</source>
 			<trans-unit id="module.flash.invalidColor" resname="module.flash.invalidColor">
 				<source>%1$s: “%2$s” is not a valid color (expected: #rgb or #rrggbb). The previous color is kept.</source>
 			</trans-unit>
+			<trans-unit id="module.flash.resource.external" resname="module.flash.resource.external">
+				<source>%1$s: “%2$s” is on another host. The security policy (CSP) of the backend blocks external images: use a file of this site.</source>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.folderWithoutImages" resname="module.flash.resource.folderWithoutImages">
+				<source>%1$s: no JPG, PNG or WebP image was found in “%2$s”. The login page shows the bundled image instead.</source>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.notImage" resname="module.flash.resource.notImage">
+				<source>%1$s: “%2$s” is not an image.</source>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.notFound" resname="module.flash.resource.notFound">
+				<source>%1$s: “%2$s” was not found or is not public. The login page may show a default image, or none.</source>
+			</trans-unit>
 			<trans-unit id="module.flash.invalidToken" resname="module.flash.invalidToken">
 				<source>The form token was invalid. Please try again.</source>
 			</trans-unit>
