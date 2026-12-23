@@ -44,8 +44,8 @@ Suisse</target>
 				<target>Le jeton du formulaire était invalide. Veuillez réessayer.</target>
 			</trans-unit>
 			<trans-unit id="module.flash.saveFailed" resname="module.flash.saveFailed">
-				<source>Settings could not be written to LocalConfiguration. Check file permissions.</source>
-				<target>Les réglages n’ont pas pu être écrits dans LocalConfiguration. Vérifiez les droits sur les fichiers.</target>
+				<source>The settings could not be saved: the file system/settings.php is not writable. Your entries are still in the form.</source>
+				<target>Les réglages n’ont pas pu être enregistrés : le fichier system/settings.php n’est pas accessible en écriture. Vos saisies sont toujours dans le formulaire.</target>
 			</trans-unit>
 			<trans-unit id="module.flash.saved" resname="module.flash.saved">
 				<source>Login appearance settings have been saved.</source>

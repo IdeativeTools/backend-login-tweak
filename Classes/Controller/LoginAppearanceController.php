@@ -141,20 +141,24 @@ final readonly class LoginAppearanceController
         $activeTab = $this->sanitizeActiveModuleTab($parsedBody['idBeLoginTab'] ?? null);
 
         try {
-            $this->loginAppearanceSettingsPersistence->write($settings);
-            $this->loginAppearanceSettingsPersistence->syncBackendExtensionSharedLoginAppearance($settings);
-            $this->addFlashMessage(
-                'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:module.flash.saved',
-                ContextualFeedbackSeverity::OK
-            );
+            $saved = $this->loginAppearanceSettingsPersistence->write($settings);
         } catch (SettingsWriteException) {
+            $saved = false;
+        }
+        if (!$saved) {
             $this->addFlashMessage(
                 'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:module.flash.saveFailed',
                 ContextualFeedbackSeverity::ERROR
             );
+
+            // No redirect: the form keeps the values that could not be saved
+            return $this->renderForm($request, $settings, $activeTab);
         }
 
-        $activeTab = $this->sanitizeActiveModuleTab($parsedBody['idBeLoginTab'] ?? null);
+        $this->addFlashMessage(
+            'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:module.flash.saved',
+            ContextualFeedbackSeverity::OK
+        );
 
         return new RedirectResponse($this->buildModuleUri($activeTab), 303);
     }
@@ -363,17 +367,21 @@ final readonly class LoginAppearanceController
     }
 
     /**
+     * @param array<string, string>|null $settings Values to show instead of the stored ones
      * @throws ExtensionConfigurationPathDoesNotExistException|RouteNotFoundException
      */
-    private function renderForm(ServerRequestInterface $request): ResponseInterface
-    {
+    private function renderForm(
+        ServerRequestInterface $request,
+        ?array $settings = null,
+        ?string $activeModuleTab = null
+    ): ResponseInterface {
         $view = $this->moduleTemplateFactory->create($request);
         $languageService = $GLOBALS['LANG'];
         $view->setTitle(
             $languageService->sL('LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:module.title')
         );
 
-        $settings = $this->readExistingSettings();
+        $settings ??= $this->readExistingSettings();
         $formProtection = $this->formProtectionFactory->createFromRequest($request);
         $ll = 'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:';
 
@@ -419,7 +427,7 @@ final readonly class LoginAppearanceController
         $this->pageRenderer->loadJavaScriptModule('@ideative/id-be-login/login-fal-folder-picker.min.js');
         $this->pageRenderer->loadJavaScriptModule('@ideative/id-be-login/login-appearance-tabs.min.js');
 
-        $activeModuleTab = $this->resolveActiveModuleTabFromRequest($request);
+        $activeModuleTab ??= $this->resolveActiveModuleTabFromRequest($request);
 
         $this->registerDocHeaderActions($view, $languageService, $ll);
 

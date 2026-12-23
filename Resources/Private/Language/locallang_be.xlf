@@ -33,7 +33,7 @@ Switzerland</source>
 				<source>The form token was invalid. Please try again.</source>
 			</trans-unit>
 			<trans-unit id="module.flash.saveFailed" resname="module.flash.saveFailed">
-				<source>Settings could not be written to LocalConfiguration. Check file permissions.</source>
+				<source>The settings could not be saved: the file system/settings.php is not writable. Your entries are still in the form.</source>
 			</trans-unit>
 			<trans-unit id="module.flash.saved" resname="module.flash.saved">
 				<source>Login appearance settings have been saved.</source>
