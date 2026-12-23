@@ -3,7 +3,7 @@
 	<file source-language="en" target-language="fr" datatype="plaintext" original="EXT:id_be_login/Resources/Private/Language/locallang_be.xlf" date="2026-04-19T16:17:33Z" product-name="id_be_login">
 		<header/>
 		<body>
-			<trans-unit id="module.about.companyAddress" resname="module.about.companyAddress">
+			<trans-unit id="module.about.companyAddress" resname="module.about.companyAddress" xml:space="preserve">
 				<source>Route des Jeunes
 1227 Carouge
 Switzerland</source>
