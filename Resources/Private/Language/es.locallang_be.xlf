@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="es" datatype="plaintext" original="EXT:id_be_login/Resources/Private/Language/locallang_be.xlf" date="2026-04-19T16:17:33Z" product-name="id_be_login">
+		<header/>
+		<body>
+			<trans-unit id="module.about.companyAddress" resname="module.about.companyAddress" xml:space="preserve">
+				<source>Route des Jeunes
+1227 Carouge
+Switzerland</source>
+				<target>Route des Jeunes
+1227 Carouge
+Suiza</target>
+			</trans-unit>
+			<trans-unit id="module.about.companyHeading" resname="module.about.companyHeading">
+				<source>Publisher</source>
+				<target>Editor</target>
+			</trans-unit>
+			<trans-unit id="module.about.companyName" resname="module.about.companyName">
+				<source>Ideative SA</source>
+				<target>Ideative SA</target>
+			</trans-unit>
+			<trans-unit id="module.about.emailLabel" resname="module.about.emailLabel">
+				<source>Email: </source>
+				<target>Correo electrónico: </target>
+			</trans-unit>
+			<trans-unit id="module.about.extensionBody" resname="module.about.extensionBody">
+				<source>This extension (id_be_login) adds a TYPO3 backend module to customize the administrator login screen: background image (local path, FAL folder, or remote service), logo and alt text, colors for the login card and sign-in button, footnote text, and login box placement, opacity, and corner radius. Settings are stored in the extension configuration and applied on the login page together with compatibility fallbacks to the core backend extension where values are left empty.</source>
+				<target>Esta extensión (id_be_login) añade un módulo al backend de TYPO3 para personalizar la pantalla de inicio de sesión de los administradores: imagen de fondo (ruta local, carpeta FAL o servicio remoto), logotipo y texto alternativo, colores del cuadro y del botón de inicio de sesión, nota al pie, así como posición, opacidad y radio de las esquinas del cuadro. Los ajustes se guardan en la configuración de la extensión y se aplican en la página de inicio de sesión. Para los valores vacíos se usan los de la extensión «backend» del núcleo.</target>
+			</trans-unit>
+			<trans-unit id="module.about.extensionHeading" resname="module.about.extensionHeading">
+				<source>About this extension</source>
+				<target>Acerca de esta extensión</target>
+			</trans-unit>
+			<trans-unit id="module.about.phoneLabel" resname="module.about.phoneLabel">
+				<source>Phone: </source>
+				<target>Teléfono: </target>
+			</trans-unit>
+			<trans-unit id="module.flash.invalidColor" resname="module.flash.invalidColor">
+				<source>%1$s: “%2$s” is not a valid color (expected: #rgb or #rrggbb). The previous color is kept.</source>
+				<target>%1$s: «%2$s» no es un color válido (formato esperado: #rgb o #rrggbb). Se conserva el color anterior.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.external" resname="module.flash.resource.external">
+				<source>%1$s: “%2$s” is on another host. The security policy (CSP) of the backend blocks external images: use a file of this site.</source>
+				<target>%1$s: «%2$s» está en otro sitio. La política de seguridad (CSP) del backend bloquea las imágenes externas: use un archivo de este sitio.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.folderWithoutImages" resname="module.flash.resource.folderWithoutImages">
+				<source>%1$s: no JPG, PNG or WebP image was found in “%2$s”. The login page shows the bundled image instead.</source>
+				<target>%1$s: no se encontró ninguna imagen JPG, PNG o WebP en «%2$s». La página de inicio de sesión muestra en su lugar la imagen incluida.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.notImage" resname="module.flash.resource.notImage">
+				<source>%1$s: “%2$s” is not an image.</source>
+				<target>%1$s: «%2$s» no es una imagen.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.resource.notFound" resname="module.flash.resource.notFound">
+				<source>%1$s: “%2$s” was not found or is not public. The login page may show a default image, or none.</source>
+				<target>%1$s: «%2$s» no se encuentra o no es público. Es posible que la página de inicio de sesión muestre una imagen predeterminada, o ninguna.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.invalidToken" resname="module.flash.invalidToken">
+				<source>The form token was invalid. Please try again.</source>
+				<target>El token del formulario no era válido. Inténtelo de nuevo.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.saveFailed" resname="module.flash.saveFailed">
+				<source>The settings could not be saved: the file system/settings.php is not writable. Your entries are still in the form.</source>
+				<target>No se pudieron guardar los ajustes: no se puede escribir en el archivo system/settings.php. Sus datos siguen en el formulario.</target>
+			</trans-unit>
+			<trans-unit id="module.flash.saved" resname="module.flash.saved">
+				<source>Login appearance settings have been saved.</source>
+				<target>Se han guardado los ajustes de apariencia del inicio de sesión.</target>
+			</trans-unit>
+			<trans-unit id="module.tab.about" resname="module.tab.about">
+				<source>About</source>
+				<target>Acerca de</target>
+			</trans-unit>
+			<trans-unit id="module.tab.colors" resname="module.tab.colors">
+				<source>Colors</source>
+				<target>Colores</target>
+			</trans-unit>
+			<trans-unit id="module.tab.footnote" resname="module.tab.footnote">
+				<source>Footnote</source>
+				<target>Nota al pie</target>
+			</trans-unit>
+			<trans-unit id="module.tab.images" resname="module.tab.images">
+				<source>Background image</source>
+				<target>Imagen de fondo</target>
+			</trans-unit>
+			<trans-unit id="module.tab.loginBox" resname="module.tab.loginBox">
+				<source>Login box</source>
+				<target>Cuadro de inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="module.tab.logo" resname="module.tab.logo">
+				<source>Logo</source>
+				<target>Logotipo</target>
+			</trans-unit>
+			<trans-unit id="module.title" resname="module.title">
+				<source>Login appearance</source>
+				<target>Apariencia del inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="settings.intro" resname="settings.intro">
+				<source>These settings apply to the TYPO3 backend login page. Use public resource paths such as EXT:your_extension/Resources/Public/... (same format as the core backend extension configuration). For the login background you can use a single local file, a random JPG/JPEG/PNG/WebP from a FAL folder (direct children of the selected folder), or a remote random image (third-party services; each page load may request a new image). Login logo, logo alt, and footnote show values from the core backend extension settings when this extension has not stored its own value yet.</source>
+				<target>Estos ajustes se aplican a la página de inicio de sesión del backend de TYPO3. Use rutas de recursos públicos como EXT:su_extension/Resources/Public/... (mismo formato que la configuración de la extensión «backend» del núcleo). Para el fondo puede usar un único archivo local, una imagen JPG/JPEG/PNG/WebP aleatoria de una carpeta FAL (solo archivos directos de la carpeta seleccionada) o una imagen remota aleatoria (servicios de terceros; cada carga de la página puede solicitar una imagen nueva). El logotipo, su texto alternativo y la nota al pie muestran los valores de la extensión «backend» del núcleo mientras esta extensión no haya guardado su propio valor.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundFalFolder" resname="settings.loginBackgroundFalFolder">
+				<source>Background image folder</source>
+				<target>Carpeta de imágenes de fondo</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundFalFolder.browse" resname="settings.loginBackgroundFalFolder.browse">
+				<source>Browse…</source>
+				<target>Examinar…</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundFalFolder.hint" resname="settings.loginBackgroundFalFolder.hint">
+				<source>Select a folder from your file mounts. Each login page load uses one random image with extension JPG, JPEG, PNG, or WebP from the folder’s direct contents (not subfolders). If none are found, the bundled road.webp fallback is used. You can also paste a combined identifier (e.g. 1:/path).</source>
+				<target>Seleccione una carpeta de sus puntos de montaje de archivos. En cada carga de la página de inicio de sesión se usa una imagen JPG, JPEG, PNG o WebP aleatoria del contenido directo de la carpeta (sin subcarpetas). Si no se encuentra ninguna, se usa la imagen incluida road.webp. También puede pegar un identificador combinado (p. ej., 1:/ruta).</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundImage" resname="settings.loginBackgroundImage">
+				<source>Background image</source>
+				<target>Imagen de fondo</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundImage.hint" resname="settings.loginBackgroundImage.hint">
+				<source>Path to an image (JPG, PNG, WebP, …) inside an extension or another resolvable public resource identifier. Leave empty for no background image.</source>
+				<target>Ruta a una imagen (JPG, PNG, WebP, …) dentro de una extensión u otro identificador de recurso público que se pueda resolver. Dejar vacío para no mostrar imagen de fondo.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundRemoteProvider" resname="settings.loginBackgroundRemoteProvider">
+				<source>Random image service</source>
+				<target>Servicio de imágenes aleatorias</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundRemoteProvider.danielpetrica" resname="settings.loginBackgroundRemoteProvider.danielpetrica">
+				<source>random.danielpetrica.com API</source>
+				<target>API de random.danielpetrica.com</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundRemoteProvider.hint" resname="settings.loginBackgroundRemoteProvider.hint">
+				<source>Images are loaded directly in the browser from the provider you choose: this third party receives the IP address of every visitor of the login page. Check that this complies with your data protection rules. The Content-Security-Policy of the backend allows the provider while this source is used.</source>
+				<target>Las imágenes se cargan directamente en el navegador desde el proveedor elegido: este tercero recibe la dirección IP de cada visitante de la página de inicio de sesión. Compruebe que esto cumple sus normas de protección de datos. La política de seguridad de contenido (CSP) del backend autoriza al proveedor mientras se use esta fuente.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundRemoteProvider.picsum" resname="settings.loginBackgroundRemoteProvider.picsum">
+				<source>Lorem Picsum (picsum.photos)</source>
+				<target>Lorem Picsum (picsum.photos)</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundSource" resname="settings.loginBackgroundSource">
+				<source>Background image source</source>
+				<target>Origen de la imagen de fondo</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundSource.falFolder" resname="settings.loginBackgroundSource.falFolder">
+				<source>FAL folder (random image)</source>
+				<target>Carpeta FAL (imagen aleatoria)</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundSource.hint" resname="settings.loginBackgroundSource.hint">
+				<source>Choose a source to show the matching fields. Local uses a single file path (TYPO3 public resource). FAL folder picks a random raster image from that folder on each login visit. Remote loads a random image from the selected service on each visit. Save applies your choice to configuration.</source>
+				<target>Elija un origen para mostrar los campos correspondientes. «Local» usa una única ruta de archivo (recurso público de TYPO3). «Carpeta FAL» elige una imagen de mapa de bits aleatoria de esa carpeta en cada visita a la página de inicio de sesión. «Remota» carga una imagen aleatoria del servicio seleccionado en cada visita. Al guardar, se aplica su elección.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundSource.local" resname="settings.loginBackgroundSource.local">
+				<source>Local file / resource path</source>
+				<target>Archivo local / ruta de recurso</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBackgroundSource.remote" resname="settings.loginBackgroundSource.remote">
+				<source>Remote random image</source>
+				<target>Imagen remota aleatoria</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxBackgroundColor" resname="settings.loginBoxBackgroundColor">
+				<source>Login box background</source>
+				<target>Fondo del cuadro de inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxBackgroundColor.hint" resname="settings.loginBoxBackgroundColor.hint">
+				<source>Fill color behind the login card. Leave empty to use white in light mode and black in dark mode (matching the login page color scheme). A hex color here overrides that for both modes; from 50% opacity, the texts and fields become dark or light to stay readable on it.</source>
+				<target>Color de relleno del cuadro de inicio de sesión. Dejar vacío para usar blanco en modo claro y negro en modo oscuro (según el esquema de color de la página de inicio de sesión). Un color hexadecimal se aplica en ambos modos; a partir del 50 % de opacidad, los textos y campos se vuelven oscuros o claros para seguir siendo legibles.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxBorderRadius" resname="settings.loginBoxBorderRadius">
+				<source>Login box corner radius (px)</source>
+				<target>Radio de las esquinas del cuadro (px)</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxBorderRadius.hint" resname="settings.loginBoxBorderRadius.hint">
+				<source>Leave empty to use the default TYPO3 corner radius. Use 0 for square corners, or 1–64 for a custom radius in pixels.</source>
+				<target>Dejar vacío para usar el radio predeterminado de TYPO3. Use 0 para esquinas rectas, o de 1 a 64 para un radio personalizado en píxeles.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxOpacity" resname="settings.loginBoxOpacity">
+				<source>Login box opacity</source>
+				<target>Opacidad del cuadro de inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxOpacity.hint" resname="settings.loginBoxOpacity.hint">
+				<source>Opacity of the login panel background in 5% steps from 0% (fully transparent blend) to 100% (opaque). Only the card surface is blended; text and controls stay solid. Default is 70%.</source>
+				<target>Opacidad del fondo del cuadro de inicio de sesión en pasos del 5 %, de 0 % (totalmente transparente) a 100 % (opaco). Solo se vuelve transparente la superficie del cuadro; el texto y los controles permanecen opacos. El valor predeterminado es 70 %.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition" resname="settings.loginBoxPosition">
+				<source>Login box position</source>
+				<target>Posición del cuadro de inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.bottomCenter" resname="settings.loginBoxPosition.bottomCenter">
+				<source>Bottom center</source>
+				<target>Abajo en el centro</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.bottomLeft" resname="settings.loginBoxPosition.bottomLeft">
+				<source>Bottom left</source>
+				<target>Abajo a la izquierda</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.bottomRight" resname="settings.loginBoxPosition.bottomRight">
+				<source>Bottom right</source>
+				<target>Abajo a la derecha</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.center" resname="settings.loginBoxPosition.center">
+				<source>Centered (default)</source>
+				<target>Centrado (predeterminado)</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.hint" resname="settings.loginBoxPosition.hint">
+				<source>Placement of the login panel on the screen.</source>
+				<target>Ubicación del cuadro de inicio de sesión en la pantalla.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.listLabel" resname="settings.loginBoxPosition.listLabel">
+				<source>Or choose from the list</source>
+				<target>O elegir de la lista</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.middleLeft" resname="settings.loginBoxPosition.middleLeft">
+				<source>Middle left</source>
+				<target>En el medio a la izquierda</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.middleRight" resname="settings.loginBoxPosition.middleRight">
+				<source>Middle right</source>
+				<target>En el medio a la derecha</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.topCenter" resname="settings.loginBoxPosition.topCenter">
+				<source>Top center</source>
+				<target>Arriba en el centro</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.topLeft" resname="settings.loginBoxPosition.topLeft">
+				<source>Top left</source>
+				<target>Arriba a la izquierda</target>
+			</trans-unit>
+			<trans-unit id="settings.loginBoxPosition.topRight" resname="settings.loginBoxPosition.topRight">
+				<source>Top right</source>
+				<target>Arriba a la derecha</target>
+			</trans-unit>
+			<trans-unit id="settings.loginButtonColor" resname="settings.loginButtonColor">
+				<source>Sign-in button color</source>
+				<target>Color del botón de inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="settings.loginFootnote" resname="settings.loginFootnote">
+				<source>Login screen footnote</source>
+				<target>Nota al pie de la pantalla de inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="settings.loginFootnote.hint" resname="settings.loginFootnote.hint">
+				<source>Short text shown below the login card (TYPO3 copyright area). HTML is stripped; line breaks are preserved. Leave empty for no footnote. Saving also updates the footnote setting of the backend extension.</source>
+				<target>Texto breve que se muestra debajo del cuadro de inicio de sesión (zona de copyright de TYPO3). Se elimina el HTML; se conservan los saltos de línea. Dejar vacío para no mostrar ninguna nota. Al guardar también se actualiza la nota al pie de la extensión «backend».</target>
+			</trans-unit>
+			<trans-unit id="settings.loginLogo" resname="settings.loginLogo">
+				<source>Login logo</source>
+				<target>Logotipo de inicio de sesión</target>
+			</trans-unit>
+			<trans-unit id="settings.loginLogo.hint" resname="settings.loginLogo.hint">
+				<source>SVG or raster image path. SVG is inlined and sanitized like the core login logo handling. Leave empty for the TYPO3 logo.</source>
+				<target>Ruta a una imagen SVG o de mapa de bits. El SVG se integra y se depura como el logotipo de inicio de sesión del núcleo. Dejar vacío para usar el logotipo de TYPO3.</target>
+			</trans-unit>
+			<trans-unit id="settings.loginLogoAlt" resname="settings.loginLogoAlt">
+				<source>Logo alternative text</source>
+				<target>Texto alternativo del logotipo</target>
+			</trans-unit>
+			<trans-unit id="settings.previewHint" resname="settings.previewHint">
+				<source>Test in private browsing</source>
+				<target>Probar en navegación privada</target>
+			</trans-unit>
+			<trans-unit id="settings.previewHint.title" resname="settings.previewHint.title">
+				<source>Right-click this link and open it in a new private or incognito window (exact menu wording depends on your browser). You will see the backend login page right away with your saved appearance, without using this logged-in session.</source>
+				<target>Haga clic con el botón derecho en este enlace y ábralo en una nueva ventana privada o de incógnito (el texto exacto del menú depende del navegador). Verá de inmediato la página de inicio de sesión del backend con la apariencia guardada, sin usar esta sesión iniciada.</target>
+			</trans-unit>
+			<trans-unit id="settings.save" resname="settings.save">
+				<source>Save</source>
+				<target>Guardar</target>
+			</trans-unit>
+			<trans-unit id="settings.section.visual" resname="settings.section.visual">
+				<source>Backend login screen</source>
+				<target>Pantalla de inicio de sesión del backend</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

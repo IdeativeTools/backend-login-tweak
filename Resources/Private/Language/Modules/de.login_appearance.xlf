@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:id_be_login/Resources/Private/Language/Modules/login_appearance.xlf" date="2026-04-19T16:17:44Z" product-name="id_be_login">
+		<header/>
+		<body>
+			<trans-unit id="description" resname="description">
+				<source>Adjust background image, login panel opacity and corners, logo, and sign-in button color for the TYPO3 backend login page.</source>
+				<target>Passen Sie Hintergrundbild, Deckkraft und Ecken der Anmeldebox, Logo und Farbe der Anmeldeschaltfläche für die Anmeldeseite des TYPO3-Backends an.</target>
+			</trans-unit>
+			<trans-unit id="short_description" resname="short_description">
+				<source>Customize the backend login screen</source>
+				<target>Anmeldebildschirm des Backends anpassen</target>
+			</trans-unit>
+			<trans-unit id="title" resname="title">
+				<source>Login appearance</source>
+				<target>Aussehen der Anmeldung</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
