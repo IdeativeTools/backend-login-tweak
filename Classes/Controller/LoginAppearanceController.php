@@ -195,7 +195,7 @@ final readonly class LoginAppearanceController
             'loginBackgroundSource' => LoginBackgroundSource::LOCAL,
             'loginBackgroundRemoteProvider' => LoginRemoteBackgroundProvider::PICSUM,
             'loginBackgroundImage' => 'EXT:id_be_login/Resources/Public/Pictures/road.webp',
-            'loginBackgroundFalFolder' => '1:/Demo_Content/',
+            'loginBackgroundFalFolder' => '',
             'loginBoxOpacity' => self::DEFAULT_LOGIN_BOX_OPACITY,
             'loginBoxBorderRadius' => '24',
             'loginBoxPosition' => 'center',

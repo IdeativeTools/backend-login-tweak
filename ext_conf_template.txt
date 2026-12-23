@@ -8,7 +8,7 @@ loginBackgroundRemoteProvider = picsum
 loginBackgroundImage = EXT:id_be_login/Resources/Public/Pictures/road.webp
 
 # cat=Login appearance; type=string; label=Background FAL folder: combined folder identifier (e.g. 1:/folder) when the source is fal_folder. Random JPG, JPEG, PNG, or WebP from direct files in that folder only.
-loginBackgroundFalFolder = 1:/Demo_Content/
+loginBackgroundFalFolder =
 
 # cat=Login appearance; type=string; label=Login logo: path to the logo file (SVG or raster, EXT or public resource). Synced with the backend extension login logo option.
 loginLogo = EXT:id_be_login/Resources/Public/Pictures/Ideative-logo.svg
