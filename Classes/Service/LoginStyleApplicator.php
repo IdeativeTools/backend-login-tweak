@@ -233,7 +233,7 @@ final readonly class LoginStyleApplicator
         $backgroundImageValue = implode(
             ', ',
             array_map(
-                static fn(string $uri): string => 'url("' . GeneralUtility::sanitizeCssVariableValue($uri) . '")',
+                $this->cssUrl(...),
                 $backgroundLayers,
             )
         );
@@ -255,6 +255,22 @@ final readonly class LoginStyleApplicator
             }
             .typo3-login-footnote { background-color: #000000; color: #ffffff; }
         ';
+    }
+
+    /**
+     * The CSS is printed in a <style> element, where HTML entities are not decoded: "&" must stay as it is
+     * (links to the files of non-public storages have several query parameters).
+     */
+    private function cssUrl(string $uri): string
+    {
+        return 'url("' . strtr($uri, [
+            '"' => '%22',
+            '\\' => '%5C',
+            '<' => '%3C',
+            '>' => '%3E',
+            "\n" => '',
+            "\r" => '',
+        ]) . '")';
     }
 
     /**
