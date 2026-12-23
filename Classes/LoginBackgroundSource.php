@@ -31,17 +31,4 @@ final class LoginBackgroundSource
     {
         return isset(self::VALUE_TO_LABEL_SUFFIX[$value]);
     }
-
-    /**
-     * @return list<array{value: string, labelSuffix: string}>
-     */
-    public static function optionsForForm(): array
-    {
-        $options = [];
-        foreach (self::VALUE_TO_LABEL_SUFFIX as $value => $labelSuffix) {
-            $options[] = ['value' => $value, 'labelSuffix' => $labelSuffix];
-        }
-
-        return $options;
-    }
 }
