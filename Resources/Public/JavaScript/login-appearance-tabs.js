@@ -34,7 +34,7 @@ function ensureLoginBoxPositionRadioChecked () {
 DocumentService.ready().then(() => {
     const hidden = document.getElementById('id-be-login-active-tab')
     if (hidden instanceof HTMLInputElement) {
-        document.addEventListener('shown.bs.tab', (event) => {
+        document.addEventListener('typo3:tab:shown', (event) => {
             const t = event.target
             if (!(t instanceof HTMLElement)) {
                 return
