@@ -12,7 +12,6 @@ use Ideative\T3BeLogin\Service\LoginAppearanceBackendAlignment;
 use Ideative\T3BeLogin\Service\LoginAppearanceSettingsPersistence;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use RuntimeException;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Backend\Routing\Exception\RouteNotFoundException;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
@@ -22,6 +21,7 @@ use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExistException;
+use TYPO3\CMS\Core\Configuration\Exception\SettingsWriteException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\FormProtection\FormProtectionFactory;
 use TYPO3\CMS\Core\Http\RedirectResponse;
@@ -44,8 +44,8 @@ final readonly class LoginAppearanceController
     /** HTML id for the settings form; doc-header submit button uses the `form` attribute to target it. */
     private const FORM_ELEMENT_ID = 'id-be-login-settings-form';
 
-    /** Same exception code as TYPO3 when LocalConfiguration (e.g. system/settings.php) is not writable. */
-    private const LOCAL_CONFIGURATION_NOT_WRITABLE_CODE = 1346323822;
+    /** Same limit as the textarea of the module and of the extension settings. */
+    private const LOGIN_FOOTNOTE_MAX_LENGTH = 200;
 
     private const DEFAULT_LOGIN_BOX_OPACITY = '0.7';
 
@@ -142,10 +142,7 @@ final readonly class LoginAppearanceController
                 'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:module.flash.saved',
                 ContextualFeedbackSeverity::OK
             );
-        } catch (RuntimeException $e) {
-            if ($e->getCode() !== self::LOCAL_CONFIGURATION_NOT_WRITABLE_CODE) {
-                throw $e;
-            }
+        } catch (SettingsWriteException) {
             $this->addFlashMessage(
                 'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:module.flash.saveFailed',
                 ContextualFeedbackSeverity::ERROR
