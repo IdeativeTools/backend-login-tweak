@@ -31,7 +31,31 @@ function ensureLoginBoxPositionRadioChecked () {
     })
 }
 
+// Shows the fields of the chosen background source without reloading, so unsaved changes are kept
+function initializeBackgroundSource () {
+    const source = document.getElementById('id-be-login-background-source')
+    const buttons = document.querySelectorAll('[data-id-be-login-source]')
+    if (!(source instanceof HTMLInputElement)) {
+        return
+    }
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const value = button.getAttribute('data-id-be-login-source')
+            source.value = value
+            buttons.forEach((b) => {
+                b.classList.toggle('active', b === button)
+                b.setAttribute('aria-pressed', b === button ? 'true' : 'false')
+            })
+            document.querySelectorAll('[data-id-be-login-source-pane]').forEach((pane) => {
+                pane.classList.toggle('d-none', pane.getAttribute('data-id-be-login-source-pane') !== value)
+            })
+        })
+    })
+}
+
 DocumentService.ready().then(() => {
+    initializeBackgroundSource()
+
     const hidden = document.getElementById('id-be-login-active-tab')
     if (hidden instanceof HTMLInputElement) {
         document.addEventListener('typo3:tab:shown', (event) => {

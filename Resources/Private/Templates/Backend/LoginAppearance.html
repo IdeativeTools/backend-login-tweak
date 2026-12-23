@@ -113,29 +113,35 @@
                                 key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundSource"/>
                         </span>
                         <div class="btn-group mb-2" role="group" aria-labelledby="loginBackgroundSource-label">
-                            <a href="{loginBackgroundSwitchToLocalUri}"
-                                class="btn btn-sm btn-default {f:if(condition: loginBackgroundIsLocal, then: 'active')}">
+                            <button type="button"
+                                class="btn btn-sm btn-default {f:if(condition: loginBackgroundIsLocal, then: 'active')}"
+                                aria-pressed="{f:if(condition: loginBackgroundIsLocal, then: 'true', else: 'false')}"
+                                data-id-be-login-source="local">
                                 <f:translate
                                     key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundSource.local"/>
-                            </a>
-                            <a href="{loginBackgroundSwitchToFalFolderUri}"
-                                class="btn btn-sm btn-default {f:if(condition: loginBackgroundIsFalFolder, then: 'active')}">
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm btn-default {f:if(condition: loginBackgroundIsFalFolder, then: 'active')}"
+                                aria-pressed="{f:if(condition: loginBackgroundIsFalFolder, then: 'true', else: 'false')}"
+                                data-id-be-login-source="fal_folder">
                                 <f:translate
                                     key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundSource.falFolder"/>
-                            </a>
-                            <a href="{loginBackgroundSwitchToRemoteUri}"
-                                class="btn btn-sm btn-default {f:if(condition: loginBackgroundIsRemote, then: 'active')}">
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm btn-default {f:if(condition: loginBackgroundIsRemote, then: 'active')}"
+                                aria-pressed="{f:if(condition: loginBackgroundIsRemote, then: 'true', else: 'false')}"
+                                data-id-be-login-source="remote">
                                 <f:translate
                                     key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundSource.remote"/>
-                            </a>
+                            </button>
                         </div>
-                        <input type="hidden" name="loginBackgroundSource" value="{loginBackgroundSourceDisplay}"/>
+                        <input type="hidden" name="loginBackgroundSource" id="id-be-login-background-source" value="{loginBackgroundSource}"/>
                         <div class="form-text">
                             <f:translate
                                 key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundSource.hint"/>
                         </div>
 
-                        <div id="id-be-login-bg-local" class="mt-3{f:if(condition: loginBackgroundIsLocal, else: ' d-none', then: '')}">
+                        <div id="id-be-login-bg-local" data-id-be-login-source-pane="local" class="mt-3{f:if(condition: loginBackgroundIsLocal, else: ' d-none', then: '')}">
                             <label for="loginBackgroundImage" class="form-label">
                                 <f:translate
                                     key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundImage"/>
@@ -149,7 +155,7 @@
                             </div>
                         </div>
 
-                        <div id="id-be-login-bg-fal-folder" class="mt-3{f:if(condition: loginBackgroundIsFalFolder, else: ' d-none', then: '')}">
+                        <div id="id-be-login-bg-fal-folder" data-id-be-login-source-pane="fal_folder" class="mt-3{f:if(condition: loginBackgroundIsFalFolder, else: ' d-none', then: '')}">
                             <label for="loginBackgroundFalFolder" class="form-label">
                                 <f:translate
                                     key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundFalFolder"/>
@@ -170,7 +176,7 @@
                             </div>
                         </div>
 
-                        <div id="id-be-login-bg-remote" class="mt-3{f:if(condition: loginBackgroundIsRemote, else: ' d-none', then: '')}">
+                        <div id="id-be-login-bg-remote" data-id-be-login-source-pane="remote" class="mt-3{f:if(condition: loginBackgroundIsRemote, else: ' d-none', then: '')}">
                             <label for="loginBackgroundRemoteProvider" class="form-label">
                                 <f:translate
                                     key="LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:settings.loginBackgroundRemoteProvider"/>

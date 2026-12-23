@@ -124,8 +124,8 @@ Suisse</target>
 				<target>Dossier FAL (image aléatoire)</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundSource.hint" resname="settings.loginBackgroundSource.hint">
-				<source>Choose a source to reload this form and show the matching fields. Local uses a single file path (TYPO3 public resource). FAL folder picks a random raster image from that folder on each login visit. Remote loads a random image from the selected service on each visit. Save applies your choice to configuration.</source>
-				<target>Choisissez une source pour recharger ce formulaire et afficher les champs correspondants. « Local » utilise un chemin de fichier unique (ressource publique TYPO3). « Dossier FAL » choisit une image matricielle aléatoire dans ce dossier à chaque visite sur la page de connexion. « Distant » charge une image aléatoire auprès du service sélectionné à chaque visite. Enregistrer applique votre choix à la configuration.</target>
+				<source>Choose a source to show the matching fields. Local uses a single file path (TYPO3 public resource). FAL folder picks a random raster image from that folder on each login visit. Remote loads a random image from the selected service on each visit. Save applies your choice to configuration.</source>
+				<target>Choisissez une source pour afficher les champs correspondants. « Local » utilise un chemin de fichier unique (ressource publique TYPO3). « Dossier FAL » choisit une image matricielle aléatoire dans ce dossier à chaque visite sur la page de connexion. « Distant » charge une image aléatoire auprès du service sélectionné à chaque visite. Enregistrer applique votre choix à la configuration.</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundSource.local" resname="settings.loginBackgroundSource.local">
 				<source>Local file / resource path</source>

@@ -93,7 +93,7 @@ Switzerland</source>
 				<source>FAL folder (random image)</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundSource.hint" resname="settings.loginBackgroundSource.hint">
-				<source>Choose a source to reload this form and show the matching fields. Local uses a single file path (TYPO3 public resource). FAL folder picks a random raster image from that folder on each login visit. Remote loads a random image from the selected service on each visit. Save applies your choice to configuration.</source>
+				<source>Choose a source to show the matching fields. Local uses a single file path (TYPO3 public resource). FAL folder picks a random raster image from that folder on each login visit. Remote loads a random image from the selected service on each visit. Save applies your choice to configuration.</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundSource.local" resname="settings.loginBackgroundSource.local">
 				<source>Local file / resource path</source>

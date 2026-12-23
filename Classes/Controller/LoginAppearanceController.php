@@ -393,16 +393,9 @@ final readonly class LoginAppearanceController
         if (!LoginBackgroundSource::isValid($savedBackgroundSource)) {
             $savedBackgroundSource = LoginBackgroundSource::LOCAL;
         }
-        $queryBackgroundSource = $request->getQueryParams()['idBeLoginBgSource'] ?? '';
-        $queryBackgroundSource = is_string($queryBackgroundSource) ? trim($queryBackgroundSource) : '';
-        $loginBackgroundSourceDisplay = ($queryBackgroundSource !== '' && LoginBackgroundSource::isValid(
-                $queryBackgroundSource
-            ))
-            ? $queryBackgroundSource
-            : $savedBackgroundSource;
-        $loginBackgroundIsRemote = $loginBackgroundSourceDisplay === LoginBackgroundSource::REMOTE;
-        $loginBackgroundIsFalFolder = $loginBackgroundSourceDisplay === LoginBackgroundSource::FAL_FOLDER;
-        $loginBackgroundIsLocal = $loginBackgroundSourceDisplay === LoginBackgroundSource::LOCAL;
+        $loginBackgroundIsRemote = $savedBackgroundSource === LoginBackgroundSource::REMOTE;
+        $loginBackgroundIsFalFolder = $savedBackgroundSource === LoginBackgroundSource::FAL_FOLDER;
+        $loginBackgroundIsLocal = $savedBackgroundSource === LoginBackgroundSource::LOCAL;
 
         $this->pageRenderer->addCssFile('EXT:id_be_login/Resources/Public/Css/be-login-settings.min.css');
         $this->pageRenderer->addInlineSetting(
@@ -424,19 +417,10 @@ final readonly class LoginAppearanceController
             'formToken' => $formProtection->generateToken(self::FORM_NAME, 'save'),
             'loginBoxPositionOptions' => $loginBoxPositionOptions,
             'loginBackgroundRemoteProviderOptions' => $remoteBackgroundOptions,
-            'loginBackgroundSourceDisplay' => $loginBackgroundSourceDisplay,
+            'loginBackgroundSource' => $savedBackgroundSource,
             'loginBackgroundIsRemote' => $loginBackgroundIsRemote,
             'loginBackgroundIsFalFolder' => $loginBackgroundIsFalFolder,
             'loginBackgroundIsLocal' => $loginBackgroundIsLocal,
-            'loginBackgroundSwitchToLocalUri' => $this->buildModuleUriWithBackgroundSourcePreview(
-                LoginBackgroundSource::LOCAL
-            ),
-            'loginBackgroundSwitchToFalFolderUri' => $this->buildModuleUriWithBackgroundSourcePreview(
-                LoginBackgroundSource::FAL_FOLDER
-            ),
-            'loginBackgroundSwitchToRemoteUri' => $this->buildModuleUriWithBackgroundSourcePreview(
-                LoginBackgroundSource::REMOTE
-            ),
             'loginBoxOpacityPercent' => $opacityPercent,
             'loginBoxOpacityPercentOptions' => $this->buildLoginBoxOpacityPercentOptions(),
             'activeModuleTab' => $activeModuleTab,
@@ -498,23 +482,6 @@ final readonly class LoginAppearanceController
                 . '</span>'
             );
         $buttonBar->addButton($previewHint, ButtonBar::BUTTON_POSITION_LEFT, 2);
-    }
-
-    /**
-     * GET navigation for switching background source preview (not persisted until Save).
-     * Query is appended explicitly so it is not dropped by the route generator.
-     * @throws RouteNotFoundException
-     */
-    private function buildModuleUriWithBackgroundSourcePreview(string $source): string
-    {
-        $base = (string)$this->uriBuilder->buildUriFromRoute('id_be_login');
-        $query = [
-            'idBeLoginBgSource' => $source,
-            'idBeLoginTab' => 'images',
-        ];
-        $separator = str_contains($base, '?') ? '&' : '?';
-
-        return $base . $separator . http_build_query($query);
     }
 
     /**
