@@ -195,7 +195,7 @@ final readonly class LoginAppearanceController
     private function readExistingSettings(): array
     {
         $defaults = [
-            'loginBackgroundSource' => LoginBackgroundSource::REMOTE,
+            'loginBackgroundSource' => LoginBackgroundSource::LOCAL,
             'loginBackgroundRemoteProvider' => LoginRemoteBackgroundProvider::PICSUM,
             'loginBackgroundImage' => 'EXT:id_be_login/Resources/Public/Pictures/road.webp',
             'loginBackgroundFalFolder' => '1:/Demo_Content/',
