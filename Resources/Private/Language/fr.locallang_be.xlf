@@ -35,6 +35,10 @@ Suisse</target>
 				<source>Phone: </source>
 				<target>Téléphone : </target>
 			</trans-unit>
+			<trans-unit id="module.flash.invalidColor" resname="module.flash.invalidColor">
+				<source>%1$s: “%2$s” is not a valid color (expected: #rgb or #rrggbb). The previous color is kept.</source>
+				<target>%1$s : « %2$s » n’est pas une couleur valide (format attendu : #rgb ou #rrggbb). La couleur précédente est conservée.</target>
+			</trans-unit>
 			<trans-unit id="module.flash.invalidToken" resname="module.flash.invalidToken">
 				<source>The form token was invalid. Please try again.</source>
 				<target>Le jeton du formulaire était invalide. Veuillez réessayer.</target>

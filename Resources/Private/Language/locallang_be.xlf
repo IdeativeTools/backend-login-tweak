@@ -26,6 +26,9 @@ Switzerland</source>
 			<trans-unit id="module.about.phoneLabel" resname="module.about.phoneLabel">
 				<source>Phone: </source>
 			</trans-unit>
+			<trans-unit id="module.flash.invalidColor" resname="module.flash.invalidColor">
+				<source>%1$s: “%2$s” is not a valid color (expected: #rgb or #rrggbb). The previous color is kept.</source>
+			</trans-unit>
 			<trans-unit id="module.flash.invalidToken" resname="module.flash.invalidToken">
 				<source>The form token was invalid. Please try again.</source>
 			</trans-unit>

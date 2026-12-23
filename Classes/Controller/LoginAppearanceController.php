@@ -129,11 +129,16 @@ final readonly class LoginAppearanceController
 
         $settings['loginBoxPosition'] = $this->sanitizeLoginBoxPosition($parsedBody['loginBoxPosition'] ?? 'center');
 
-        $boxBg = trim((string)($parsedBody['loginBoxBackgroundColor'] ?? ''));
-        $settings['loginBoxBackgroundColor'] = $boxBg !== '' && LoginHexColor::isValid($boxBg) ? $boxBg : '';
+        foreach (['loginBoxBackgroundColor', 'loginButtonColor'] as $colorField) {
+            $color = trim((string)($parsedBody[$colorField] ?? ''));
+            if ($color === '' || LoginHexColor::isValid($color)) {
+                $settings[$colorField] = $color;
+                continue;
+            }
+            $this->addFieldWarning('module.flash.invalidColor', $colorField, $color);
+        }
 
-        $color = trim((string)($parsedBody['loginButtonColor'] ?? ''));
-        $settings['loginButtonColor'] = $color !== '' && LoginHexColor::isValid($color) ? $color : '';
+        $activeTab = $this->sanitizeActiveModuleTab($parsedBody['idBeLoginTab'] ?? null);
 
         try {
             $this->loginAppearanceSettingsPersistence->write($settings);
@@ -154,12 +159,29 @@ final readonly class LoginAppearanceController
         return new RedirectResponse($this->buildModuleUri($activeTab), 303);
     }
 
+    /**
+     * @param string $labelKey Label with two placeholders: field name and entered value
+     */
+    private function addFieldWarning(string $labelKey, string $field, string $value): void
+    {
+        $ll = 'LLL:EXT:id_be_login/Resources/Private/Language/locallang_be.xlf:';
+        $this->enqueueFlashMessage(
+            sprintf($GLOBALS['LANG']->sL($ll . $labelKey), $GLOBALS['LANG']->sL($ll . 'settings.' . $field), $value),
+            ContextualFeedbackSeverity::WARNING
+        );
+    }
+
     private function addFlashMessage(string $label, ContextualFeedbackSeverity $severity): void
+    {
+        $this->enqueueFlashMessage($GLOBALS['LANG']->sL($label), $severity);
+    }
+
+    private function enqueueFlashMessage(string $message, ContextualFeedbackSeverity $severity): void
     {
         $queue = $this->flashMessageService->getMessageQueueByIdentifier();
         $queue->addMessage(
             new FlashMessage(
-                $GLOBALS['LANG']->sL($label),
+                $message,
                 '',
                 $severity,
                 true
