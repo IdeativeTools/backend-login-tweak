@@ -27,6 +27,21 @@ final class LoginRemoteBackgroundProvider
     }
 
     /**
+     * Hosts that deliver the images, redirects included. An unknown value counts as Lorem Picsum, as on the login page.
+     *
+     * @return list<string>
+     */
+    public static function hosts(string $provider): array
+    {
+        return match ($provider) {
+            // The final image is often on Unsplash
+            self::DANIELPETRICA => ['random.danielpetrica.com', 'images.unsplash.com', '*.unsplash.com'],
+            // picsum.photos redirects to *.picsum.photos (e.g. fastly.picsum.photos)
+            default => ['picsum.photos', '*.picsum.photos'],
+        };
+    }
+
+    /**
      * @return list<array{value: string, labelSuffix: string}>
      */
     public static function optionsForForm(): array

@@ -108,8 +108,8 @@ Suisse</target>
 				<target>API random.danielpetrica.com</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundRemoteProvider.hint" resname="settings.loginBackgroundRemoteProvider.hint">
-				<source>Images are loaded directly in the browser from the provider you choose. Ensure your environment and Content-Security-Policy allow those hosts if the background does not appear.</source>
-				<target>Les images sont chargées directement dans le navigateur depuis le fournisseur choisi. Vérifiez que votre environnement et la politique de sécurité du contenu (CSP) autorisent ces hôtes si l’arrière-plan ne s’affiche pas.</target>
+				<source>Images are loaded directly in the browser from the provider you choose: this third party receives the IP address of every visitor of the login page. Check that this complies with your data protection rules. The Content-Security-Policy of the backend allows the provider while this source is used.</source>
+				<target>Les images sont chargées directement dans le navigateur depuis le fournisseur choisi : ce tiers reçoit l’adresse IP de chaque visiteur de la page de connexion. Vérifiez que cela respecte vos règles de protection des données. La politique de sécurité du contenu (CSP) du backend autorise le fournisseur tant que cette source est utilisée.</target>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundRemoteProvider.picsum" resname="settings.loginBackgroundRemoteProvider.picsum">
 				<source>Lorem Picsum (picsum.photos)</source>

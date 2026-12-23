@@ -81,7 +81,7 @@ Switzerland</source>
 				<source>random.danielpetrica.com API</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundRemoteProvider.hint" resname="settings.loginBackgroundRemoteProvider.hint">
-				<source>Images are loaded directly in the browser from the provider you choose. Ensure your environment and Content-Security-Policy allow those hosts if the background does not appear.</source>
+				<source>Images are loaded directly in the browser from the provider you choose: this third party receives the IP address of every visitor of the login page. Check that this complies with your data protection rules. The Content-Security-Policy of the backend allows the provider while this source is used.</source>
 			</trans-unit>
 			<trans-unit id="settings.loginBackgroundRemoteProvider.picsum" resname="settings.loginBackgroundRemoteProvider.picsum">
 				<source>Lorem Picsum (picsum.photos)</source>
